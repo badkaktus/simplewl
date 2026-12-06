@@ -18,6 +18,7 @@ class RouteServiceProvider extends ServiceProvider
 
     public const WISH_IMPORT_PER_MINUTE = 10;
 
+    #[\Override]
     public function boot(): void
     {
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));

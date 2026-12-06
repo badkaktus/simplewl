@@ -47,6 +47,7 @@ class Wishlist extends Model
 
     public const DEFAULT_WISHLIST_SLUG = 'my-wishlist';
 
+    #[\Override]
     protected $fillable = [
         'title',
         'user_id',
@@ -59,6 +60,7 @@ class Wishlist extends Model
         return $this->belongsTo(User::class);
     }
 
+    #[\Override]
     public function getRouteKeyName(): string
     {
         return 'slug';

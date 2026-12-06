@@ -16,12 +16,12 @@ class WishImportService
     public const MAX_PAGE_BYTES = 3 * 1024 * 1024;
 
     // Shops serve product metadata to link preview bots, while browsers may get a bot queue instead
-    private const USER_AGENT = 'facebookexternalhit/1.1';
+    private const string USER_AGENT = 'facebookexternalhit/1.1';
 
-    private const HTML_TYPES = ['text/html', 'application/xhtml+xml'];
+    private const array HTML_TYPES = ['text/html', 'application/xhtml+xml'];
 
     // The charset declaration is expected in the first bytes of the page
-    private const CHARSET_SEARCH_BYTES = 2048;
+    private const int CHARSET_SEARCH_BYTES = 2048;
 
     public function __construct(
         private readonly SafeHttpClient $httpClient,

@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class WishImportServiceTest extends TestCase
 {
-    private const URL = 'https://shop.test/p/1';
+    private const string URL = 'https://shop.test/p/1';
 
     protected function setUp(): void
     {

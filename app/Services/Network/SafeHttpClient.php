@@ -18,16 +18,16 @@ use RuntimeException;
  */
 class SafeHttpClient
 {
-    private const MAX_REDIRECTS = 3;
+    private const int MAX_REDIRECTS = 3;
 
-    private const TIMEOUT_SECONDS = 10;
+    private const int TIMEOUT_SECONDS = 10;
 
-    private const CONNECT_TIMEOUT_SECONDS = 5;
+    private const int CONNECT_TIMEOUT_SECONDS = 5;
 
     /**
      * NAT64 and 6to4 prefixes can embed an internal IPv4 address.
      */
-    private const FORBIDDEN_IPV6_PREFIXES = [
+    private const array FORBIDDEN_IPV6_PREFIXES = [
         "\x00\x64\xff\x9b",
         "\x20\x02",
     ];
@@ -145,12 +145,7 @@ class SafeHttpClient
         }
 
         $packed = (string) inet_pton($ip);
-        foreach (self::FORBIDDEN_IPV6_PREFIXES as $prefix) {
-            if (strlen($packed) === 16 && str_starts_with($packed, $prefix)) {
-                return false;
-            }
-        }
 
-        return true;
+        return array_all(self::FORBIDDEN_IPV6_PREFIXES, fn ($prefix): bool => ! (strlen($packed) === 16 && str_starts_with($packed, (string) $prefix)));
     }
 }

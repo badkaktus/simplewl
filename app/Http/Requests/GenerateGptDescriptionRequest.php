@@ -53,6 +53,7 @@ class GenerateGptDescriptionRequest extends FormRequest
         return $this->input('imageUrl');
     }
 
+    #[\Override]
     protected function failedValidation(Validator $validator): void
     {
         throw new HttpResponseException(response()->json($validator->errors(), Response::HTTP_BAD_REQUEST));

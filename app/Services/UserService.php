@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 
 class UserService
 {
-    private const FALLBACK_NAME = 'user';
+    private const string FALLBACK_NAME = 'user';
 
     public function __construct(private readonly UserRepository $userRepository) {}
 

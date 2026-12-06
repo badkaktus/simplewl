@@ -56,17 +56,20 @@ class User extends Authenticatable
      */
     public const RESERVED_NAMES = ['.', '..'];
 
+    #[\Override]
     protected $fillable = [
         'name',
         'email',
         'password',
     ];
 
+    #[\Override]
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
+    #[\Override]
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',

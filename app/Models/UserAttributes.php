@@ -49,6 +49,7 @@ class UserAttributes extends Model
 
     public const TABLE_NAME = 'user_attributes';
 
+    #[\Override]
     protected $fillable = [
         'id',
         'google_id',

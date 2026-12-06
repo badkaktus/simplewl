@@ -13,11 +13,11 @@ use Tests\TestCase;
 
 class DataFixMigrationsTest extends TestCase
 {
-    private const CURRENCIES_MIGRATION = 'database/migrations/2026_09_14_000000_clear_invalid_wish_currencies.php';
+    private const string CURRENCIES_MIGRATION = 'database/migrations/2026_09_14_000000_clear_invalid_wish_currencies.php';
 
-    private const USER_ATTRIBUTES_MIGRATION = 'database/migrations/2026_09_14_000001_add_unique_index_to_user_attributes_id.php';
+    private const string USER_ATTRIBUTES_MIGRATION = 'database/migrations/2026_09_14_000001_add_unique_index_to_user_attributes_id.php';
 
-    private const USER_NAMES_MIGRATION = 'database/migrations/2026_09_14_000002_make_user_names_url_safe.php';
+    private const string USER_NAMES_MIGRATION = 'database/migrations/2026_09_14_000002_make_user_names_url_safe.php';
 
     public function test_invalid_wish_currencies_are_cleared(): void
     {

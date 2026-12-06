@@ -10,11 +10,13 @@ class SyncCurrencies extends Command
     /**
      * @var string
      */
+    #[\Override]
     protected $signature = 'currency:sync';
 
     /**
      * @var string
      */
+    #[\Override]
     protected $description = 'Sync currencies from currencybeacon.com';
 
     public function handle(CurrencyService $currencyService): void

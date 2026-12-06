@@ -19,7 +19,7 @@ class ProductPageParser
 
     public const DESCRIPTION_MAX_LENGTH = 2000;
 
-    private const PRODUCT_TYPES = ['Product', 'ProductGroup'];
+    private const array PRODUCT_TYPES = ['Product', 'ProductGroup'];
 
     /**
      * @param  string  $html  UTF-8 encoded page

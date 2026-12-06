@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class SafeHttpClientTest extends TestCase
 {
-    private const LIMIT = 1024;
+    private const int LIMIT = 1024;
 
     protected function setUp(): void
     {

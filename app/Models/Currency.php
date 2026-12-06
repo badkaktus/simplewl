@@ -51,6 +51,7 @@ class Currency extends Model
 {
     use HasFactory;
 
+    #[\Override]
     protected $fillable = [
         'name',
         'short_code',

@@ -10,7 +10,7 @@ return RectorConfig::configure()
         __DIR__.'/app',
         __DIR__.'/tests',
     ])
-    ->withPhpSets(php84: true)
+    ->withPhpSets(php85: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
