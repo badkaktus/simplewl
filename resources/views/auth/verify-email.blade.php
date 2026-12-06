@@ -9,6 +9,8 @@
         </div>
     @endif
 
+    <x-input-error class="mb-4" :messages="$errors->get('email')" />
+
     <div class="mt-4 flex items-center justify-between">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf

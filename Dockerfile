@@ -2,7 +2,7 @@
 ARG NODE_VERSION=20
 
 # Stage 1: PHP dependencies
-FROM dunglas/frankenphp:php8.4 AS php_base
+FROM dunglas/frankenphp:php8.5 AS php_base
 
 RUN apt-get update && apt-get install -y \
     git curl wget zip unzip libpng-dev libjpeg-dev libwebp-dev libfreetype6-dev \

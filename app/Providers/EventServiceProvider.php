@@ -13,10 +13,12 @@ use SocialiteProviders\Telegram\TelegramExtendSocialite;
 
 class EventServiceProvider extends ServiceProvider
 {
+    #[\Override]
     protected $listen = [
+        // The wishlist goes first: it has to be created even when the email fails
         Registered::class => [
-            SendEmailVerificationNotification::class,
             SignUpListener::class,
+            SendEmailVerificationNotification::class,
         ],
         SocialiteWasCalled::class => [
             GoogleExtendSocialite::class.'@handle',
@@ -28,6 +30,7 @@ class EventServiceProvider extends ServiceProvider
     /**
      * Register any events for your application.
      */
+    #[\Override]
     public function boot(): void
     {
         //
@@ -36,6 +39,7 @@ class EventServiceProvider extends ServiceProvider
     /**
      * Determine if events and listeners should be automatically discovered.
      */
+    #[\Override]
     public function shouldDiscoverEvents(): bool
     {
         return false;

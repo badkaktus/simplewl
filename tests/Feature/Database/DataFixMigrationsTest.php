@@ -13,11 +13,13 @@ use Tests\TestCase;
 
 class DataFixMigrationsTest extends TestCase
 {
-    private const CURRENCIES_MIGRATION = 'database/migrations/2026_09_14_000000_clear_invalid_wish_currencies.php';
+    private const string CURRENCIES_MIGRATION = 'database/migrations/2026_09_14_000000_clear_invalid_wish_currencies.php';
 
-    private const USER_ATTRIBUTES_MIGRATION = 'database/migrations/2026_09_14_000001_add_unique_index_to_user_attributes_id.php';
+    private const string USER_ATTRIBUTES_MIGRATION = 'database/migrations/2026_09_14_000001_add_unique_index_to_user_attributes_id.php';
 
-    private const USER_NAMES_MIGRATION = 'database/migrations/2026_09_14_000002_make_user_names_url_safe.php';
+    private const string USER_NAMES_MIGRATION = 'database/migrations/2026_09_14_000002_make_user_names_url_safe.php';
+
+    private const string VERIFY_EMAILS_MIGRATION = 'database/migrations/2026_12_06_000000_mark_existing_user_emails_as_verified.php';
 
     public function test_invalid_wish_currencies_are_cleared(): void
     {
@@ -79,5 +81,17 @@ class DataFixMigrationsTest extends TestCase
         $this->assertSame('jane-doe-'.$slashCollisionUser->id, $slashCollisionUser->refresh()->name);
         $this->assertSame('user', $dotUser->refresh()->name);
         $this->assertSame('valid name', $validUser->refresh()->name);
+    }
+
+    public function test_existing_user_emails_become_verified(): void
+    {
+        $unverifiedUser = User::factory()->unverified()->create();
+        $verifiedUser = User::factory()->create(['email_verified_at' => '2024-01-01 00:00:00']);
+
+        $this->artisan('migrate:rollback', ['--path' => self::VERIFY_EMAILS_MIGRATION]);
+        $this->artisan('migrate', ['--path' => self::VERIFY_EMAILS_MIGRATION]);
+
+        $this->assertNotNull($unverifiedUser->refresh()->email_verified_at);
+        $this->assertSame('2024-01-01 00:00:00', $verifiedUser->refresh()->email_verified_at->toDateTimeString());
     }
 }

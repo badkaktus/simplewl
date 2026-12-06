@@ -55,6 +55,7 @@ class Wish extends Model
 
     public const TABLE_NAME = 'wishes';
 
+    #[\Override]
     protected $fillable = [
         'title',
         'description',
@@ -78,6 +79,7 @@ class Wish extends Model
         return Str::limit($this->description, 100);
     }
 
+    #[\Override]
     public function getRouteKeyName(): string
     {
         return 'slug';

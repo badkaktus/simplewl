@@ -18,6 +18,9 @@ class RouteServiceProvider extends ServiceProvider
 
     public const WISH_IMPORT_PER_MINUTE = 10;
 
+    public const AUTH_EMAILS_PER_MINUTE = 5;
+
+    #[\Override]
     public function boot(): void
     {
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
@@ -31,6 +34,10 @@ class RouteServiceProvider extends ServiceProvider
         // Every import makes the server request a third-party page
         RateLimiter::for('wish-import', fn (Request $request): Limit => Limit::perMinute(self::WISH_IMPORT_PER_MINUTE)
             ->by((string) $request->user()?->id));
+
+        // Registration and password reset send emails, so they are limited for every visitor
+        RateLimiter::for('auth-emails', fn (Request $request): Limit => Limit::perMinute(self::AUTH_EMAILS_PER_MINUTE)
+            ->by($request->ip()));
 
         $this->routes(function (): void {
             Route::middleware('api')

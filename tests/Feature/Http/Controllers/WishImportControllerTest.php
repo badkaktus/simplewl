@@ -13,9 +13,9 @@ use Tests\TestCase;
 
 class WishImportControllerTest extends TestCase
 {
-    private const URL = 'https://shop.test/p/1';
+    private const string URL = 'https://shop.test/p/1';
 
-    private const AMAZON_URL = 'https://www.amazon.com/HP-Everyday-Storage-Lightweight-Portable/dp/B0HGFTXXXM/ref=sr_1_1?_encoding=UTF8&content-id=amzn1.sym.2ed5cb2d-6276-4908-8487-054be25673ca&dib=eyJ2IjoiMSJ9.EMU3c_rN9xtKqzC4uyo6yMBSSTkTbt5B3hVVcoJKcYbdEm5ykMsImhEths5k0rVZlw1VI0DnRf1AGfaRKRwpAbNDkWOGrcyT4xq_Gz5EuF9Wd6mUOZQ3tkUd-0XSIVwX7r8r3YcnER5wOrGD4KHSKdNe2OY2Ri4DYEpue5rWquZ0-iVfte87ycKDoXOBUzTscfJ9_SeqYLx1MW_rEQLxaF98hqM-qhfxSbsJqiEm1Lo._s9wxaaZdLyomwTKRVKt0gSuYoEHP-1wtMAasCcH02w&dib_tag=se&keywords=laptops&pd_rd_r=770afd29-6f5d-4ed7-9d98-5f8cf9a3aee5&pd_rd_w=TItsr&pd_rd_wg=FHlWv&qid=1792355520&sr=8-1&th=1';
+    private const string AMAZON_URL = 'https://www.amazon.com/HP-Everyday-Storage-Lightweight-Portable/dp/B0HGFTXXXM/ref=sr_1_1?_encoding=UTF8&content-id=amzn1.sym.2ed5cb2d-6276-4908-8487-054be25673ca&dib=eyJ2IjoiMSJ9.EMU3c_rN9xtKqzC4uyo6yMBSSTkTbt5B3hVVcoJKcYbdEm5ykMsImhEths5k0rVZlw1VI0DnRf1AGfaRKRwpAbNDkWOGrcyT4xq_Gz5EuF9Wd6mUOZQ3tkUd-0XSIVwX7r8r3YcnER5wOrGD4KHSKdNe2OY2Ri4DYEpue5rWquZ0-iVfte87ycKDoXOBUzTscfJ9_SeqYLx1MW_rEQLxaF98hqM-qhfxSbsJqiEm1Lo._s9wxaaZdLyomwTKRVKt0gSuYoEHP-1wtMAasCcH02w&dib_tag=se&keywords=laptops&pd_rd_r=770afd29-6f5d-4ed7-9d98-5f8cf9a3aee5&pd_rd_w=TItsr&pd_rd_wg=FHlWv&qid=1792355520&sr=8-1&th=1';
 
     protected function setUp(): void
     {

@@ -80,4 +80,13 @@ class RegistrationTest extends TestCase
             'slug' => Wishlist::DEFAULT_WISHLIST_SLUG,
         ]);
     }
+
+    public function test_registration_is_rate_limited_by_ip(): void
+    {
+        for ($i = 0; $i < RouteServiceProvider::AUTH_EMAILS_PER_MINUTE; $i++) {
+            $this->post('/register', ['name' => 'john/doe'])->assertRedirect();
+        }
+
+        $this->post('/register', ['name' => 'john/doe'])->assertStatus(429);
+    }
 }

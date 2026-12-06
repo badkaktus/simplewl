@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class ProductPageParserTest extends TestCase
 {
-    private const PAGE_URL = 'https://shop.test/p/1';
+    private const string PAGE_URL = 'https://shop.test/p/1';
 
     public function test_parses_sideshow_json_ld_graph(): void
     {

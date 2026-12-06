@@ -139,11 +139,15 @@ class WishDescriptionGenerateControllerTest extends TestCase
         $this->actingAs($user)->postJson('/generate-description', ['title' => 'Test title'])
             ->assertStatus(Response::HTTP_TOO_MANY_REQUESTS);
 
+        // Another user has its own session, the current one keeps the password hash of the first user
+        $this->flushSession();
+
         for ($i = 0; $i < RouteServiceProvider::GENERATE_DESCRIPTION_PER_MINUTE; $i++) {
             $this->actingAs($anotherUser)->postJson('/generate-description', ['title' => 'Test title'])->assertOk();
         }
 
         $this->travel(61)->seconds();
+        $this->flushSession();
 
         $this->actingAs($user)->postJson('/generate-description', ['title' => 'Test title'])->assertOk();
     }

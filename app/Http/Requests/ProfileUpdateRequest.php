@@ -17,7 +17,7 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ValidationHelper::getUserNameRules($this->user()->id),
-            'email' => ['email', 'max:255', Rule::unique(User::class)->ignore($this->user()->id)],
+            'email' => [...ValidationHelper::getEmailRules(), Rule::unique(User::class)->ignore($this->user()->id)],
         ];
     }
 }

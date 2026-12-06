@@ -15,7 +15,7 @@ class ImageDownloader
 {
     public const MAX_SIZE_BYTES = 5 * 1024 * 1024;
 
-    private const EXTENSIONS = [
+    private const array EXTENSIONS = [
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
         'image/gif' => 'gif',

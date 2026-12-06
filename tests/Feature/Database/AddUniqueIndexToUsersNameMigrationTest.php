@@ -10,7 +10,7 @@ use Tests\TestCase;
 
 class AddUniqueIndexToUsersNameMigrationTest extends TestCase
 {
-    private const MIGRATION = 'database/migrations/2026_09_13_000000_add_unique_index_to_users_name.php';
+    private const string MIGRATION = 'database/migrations/2026_09_13_000000_add_unique_index_to_users_name.php';
 
     public function test_migration_renames_duplicate_names_and_adds_unique_index(): void
     {

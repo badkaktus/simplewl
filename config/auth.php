@@ -92,6 +92,18 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | Email Domain Check
+    |--------------------------------------------------------------------------
+    |
+    | Checks that the domain of a new email has DNS records, so a mistyped
+    | domain is rejected. Tests disable it so they don't depend on real DNS.
+    |
+    */
+
+    'email_dns_check' => (bool) env('AUTH_EMAIL_DNS_CHECK', true),
+
     'passwords' => [
         'users' => [
             'provider' => 'users',

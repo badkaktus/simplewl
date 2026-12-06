@@ -8,6 +8,11 @@ use Laravel\Socialite\Contracts\User as SocialiteUser;
 
 class Telegram extends AbstractAuthProvider
 {
+    protected function providerName(): string
+    {
+        return 'Telegram';
+    }
+
     protected function providerIdColumn(): string
     {
         return 'telegram_id';

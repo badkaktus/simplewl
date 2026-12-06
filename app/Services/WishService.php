@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 
 class WishService
 {
-    private const IMAGES_DIRECTORY = 'wishes';
+    private const string IMAGES_DIRECTORY = 'wishes';
 
     public function __construct(
         private readonly WishRepository $wishRepository,

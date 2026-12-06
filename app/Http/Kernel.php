@@ -37,6 +37,7 @@ class Kernel extends HttpKernel
      *
      * @var array<int, class-string|string>
      */
+    #[\Override]
     protected $middleware = [
         // \App\Http\Middleware\TrustHosts::class,
         TrustProxies::class,
@@ -53,11 +54,14 @@ class Kernel extends HttpKernel
      *
      * @var array<string, array<int, class-string|string>>
      */
+    #[\Override]
     protected $middlewareGroups = [
         'web' => [
             EncryptCookies::class,
             AddQueuedCookiesToResponse::class,
             StartSession::class,
+            // A changed password logs out the other sessions of the user
+            AuthenticateSession::class,
             ShareErrorsFromSession::class,
             VerifyCsrfToken::class,
             SubstituteBindings::class,
@@ -76,6 +80,7 @@ class Kernel extends HttpKernel
      *
      * @var array<string, class-string|string>
      */
+    #[\Override]
     protected $middlewareAliases = [
         'auth' => Authenticate::class,
         'auth.basic' => AuthenticateWithBasicAuth::class,

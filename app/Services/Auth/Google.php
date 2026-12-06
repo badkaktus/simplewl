@@ -9,6 +9,11 @@ use Laravel\Socialite\Two\User as OAuthTwoUser;
 
 class Google extends AbstractAuthProvider
 {
+    protected function providerName(): string
+    {
+        return 'Google';
+    }
+
     protected function providerIdColumn(): string
     {
         return 'google_id';
