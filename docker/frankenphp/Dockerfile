@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:php8.4
+FROM dunglas/frankenphp:php8.5
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
