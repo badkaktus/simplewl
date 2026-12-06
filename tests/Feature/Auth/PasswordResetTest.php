@@ -53,6 +53,35 @@ class PasswordResetTest extends TestCase
         Exceptions::assertReported(fn (TransportException $e): bool => $e === $exception);
     }
 
+    public function test_unknown_email_gets_the_same_response_as_existing_one(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $existing = $this->from('/forgot-password')->post('/forgot-password', ['email' => $user->email]);
+        $unknown = $this->from('/forgot-password')->post('/forgot-password', ['email' => 'nobody@example.com']);
+
+        $message = __('If an account with this email exists, we have sent a password reset link.');
+        foreach ([$existing, $unknown] as $response) {
+            $response->assertRedirect('/forgot-password');
+            $response->assertSessionHasNoErrors();
+            $response->assertSessionHas('status', $message);
+        }
+    }
+
+    public function test_repeated_request_for_same_email_gets_the_same_response(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+        $response = $this->from('/forgot-password')->post('/forgot-password', ['email' => $user->email]);
+
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('status', __('If an account with this email exists, we have sent a password reset link.'));
+        Notification::assertSentToTimes($user, ResetPassword::class, 1);
+    }
+
     public function test_reset_link_requests_are_rate_limited_by_ip(): void
     {
         Notification::fake();

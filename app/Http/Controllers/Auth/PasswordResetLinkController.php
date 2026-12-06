@@ -31,11 +31,8 @@ class PasswordResetLinkController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        // We will send the password reset link to this user. Once we have attempted
-        // to send the link, we will examine the response then see the message we
-        // need to show to the user. Finally, we'll send out a proper response.
         try {
-            $status = Password::sendResetLink(
+            Password::sendResetLink(
                 $request->only('email')
             );
         } catch (TransportExceptionInterface $e) {
@@ -45,9 +42,7 @@ class PasswordResetLinkController extends Controller
                 ->withErrors(['email' => __('We could not send the password reset email. Please try again later.')]);
         }
 
-        return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        // The same answer for an unknown, a throttled and a found email doesn't reveal who is registered
+        return back()->with('status', __('If an account with this email exists, we have sent a password reset link.'));
     }
 }
