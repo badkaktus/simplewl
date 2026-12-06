@@ -37,7 +37,7 @@ class RegisteredUserController extends Controller
     ): Application|Redirector|RedirectResponse|\Illuminate\Contracts\Foundation\Application {
         $request->validate([
             'name' => ['required', ...ValidationHelper::getUserNameRules()],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', ...ValidationHelper::getEmailRules(), 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 

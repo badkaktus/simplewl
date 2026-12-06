@@ -22,6 +22,18 @@ class ValidationHelper
     }
 
     /**
+     * Rules for an email the user sets: registration and profile.
+     */
+    public static function getEmailRules(): array
+    {
+        return [
+            'string',
+            config('auth.email_dns_check') ? 'email:rfc,dns' : 'email:rfc',
+            'max:255',
+        ];
+    }
+
+    /**
      * The name is a segment of public wishlist URLs, so it has to be unique and URL-safe.
      */
     public static function getUserNameRules(?int $ignoreUserId = null): array
