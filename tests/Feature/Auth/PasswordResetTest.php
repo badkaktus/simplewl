@@ -5,7 +5,10 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class PasswordResetTest extends TestCase
@@ -28,6 +31,25 @@ class PasswordResetTest extends TestCase
         $this->post('/forgot-password', ['email' => $user->email]);
 
         Notification::assertSentTo($user, ResetPassword::class);
+    }
+
+    public function test_mail_transport_failure_is_reported_and_shown_to_user(): void
+    {
+        Exceptions::fake();
+
+        $exception = new TransportException('Unable to send an email: Forbidden (code 401).');
+        Password::shouldReceive('sendResetLink')->once()->andThrow($exception);
+
+        $response = $this->from('/forgot-password')
+            ->post('/forgot-password', ['email' => 'user@example.com']);
+
+        $response->assertRedirect('/forgot-password');
+        $response->assertSessionHasErrors([
+            'email' => __('We could not send the password reset email. Please try again later.'),
+        ]);
+        $response->assertSessionHasInput('email', 'user@example.com');
+
+        Exceptions::assertReported(fn (TransportException $e): bool => $e === $exception);
     }
 
     public function test_reset_password_screen_can_be_rendered(): void
