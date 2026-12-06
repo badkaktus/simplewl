@@ -30,6 +30,11 @@ abstract class AbstractAuthProvider implements AuthProviderInterface
             'password' => Hash::make(Str::password()),
         ]);
 
+        // The provider has verified the email, so the user doesn't have to do it again
+        if ($appUser->email !== null && ! $appUser->hasVerifiedEmail()) {
+            $appUser->markEmailAsVerified();
+        }
+
         // A user has a single attributes row, a new provider is added to it
         $appUser->attributes()->updateOrCreate([], [
             $this->providerIdColumn() => $user->getId(),

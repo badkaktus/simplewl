@@ -15,9 +15,10 @@ class EventServiceProvider extends ServiceProvider
 {
     #[\Override]
     protected $listen = [
+        // The wishlist goes first: it has to be created even when the email fails
         Registered::class => [
-            SendEmailVerificationNotification::class,
             SignUpListener::class,
+            SendEmailVerificationNotification::class,
         ],
         SocialiteWasCalled::class => [
             GoogleExtendSocialite::class.'@handle',
