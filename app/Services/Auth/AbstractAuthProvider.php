@@ -6,11 +6,14 @@ namespace App\Services\Auth;
 
 use App\Models\User;
 use App\Models\UserAttributes;
+use App\Notifications\PasswordResetAfterProviderLink;
 use App\Services\UserService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\User as SocialiteUser;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 abstract class AbstractAuthProvider implements AuthProviderInterface
 {
@@ -32,6 +35,9 @@ abstract class AbstractAuthProvider implements AuthProviderInterface
 
         // The provider has verified the email, so the user doesn't have to do it again
         if ($appUser->email !== null && ! $appUser->hasVerifiedEmail()) {
+            if ($existingUser instanceof User) {
+                $this->resetUntrustedPassword($existingUser);
+            }
             $appUser->markEmailAsVerified();
         }
 
@@ -48,6 +54,11 @@ abstract class AbstractAuthProvider implements AuthProviderInterface
     }
 
     /**
+     * Name of the provider shown to the user.
+     */
+    abstract protected function providerName(): string;
+
+    /**
      * Column of the user_attributes table with the user id in the provider.
      */
     abstract protected function providerIdColumn(): string;
@@ -56,6 +67,28 @@ abstract class AbstractAuthProvider implements AuthProviderInterface
      * Email that the provider has verified, so it's safe to link the login to an existing user.
      */
     abstract protected function getVerifiedEmail(SocialiteUser $user): ?string;
+
+    /**
+     * Nobody has confirmed the email of the account, so its password may belong to someone
+     * who registered with the owner's email. The owner gets a link to set a new password.
+     */
+    private function resetUntrustedPassword(User $user): void
+    {
+        $user->forceFill([
+            'password' => Hash::make(Str::password()),
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        try {
+            $user->notify(new PasswordResetAfterProviderLink(Password::createToken($user), $this->providerName()));
+            $status = 'You signed in with :provider. For security, the password of this account has been reset: we have emailed you a link to set a new one.';
+        } catch (TransportExceptionInterface $e) {
+            report($e);
+            $status = 'You signed in with :provider. For security, the password of this account has been reset: use "Forgot your password?" to set a new one.';
+        }
+
+        session()->flash('account-status', __($status, ['provider' => $this->providerName()]));
+    }
 
     private function findExistingUser(SocialiteUser $user): ?User
     {

@@ -8,6 +8,11 @@ use Laravel\Socialite\Contracts\User as SocialiteUser;
 
 class Github extends AbstractAuthProvider
 {
+    protected function providerName(): string
+    {
+        return 'GitHub';
+    }
+
     protected function providerIdColumn(): string
     {
         return 'github_id';

@@ -23,6 +23,11 @@
     <!-- Page Content -->
     <main>
         <div class="container mx-auto">
+            @if (session('account-status'))
+                <div class="mt-4 p-4 rounded-md bg-yellow-50 text-sm text-yellow-800" role="status">
+                    {{ session('account-status') }}
+                </div>
+            @endif
             <section class="text-gray-600 body-font">
                 <div class="container px-0 py-0 mx-auto">
                     {{ $slot }}
