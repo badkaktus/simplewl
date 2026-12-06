@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
@@ -50,6 +51,17 @@ class PasswordResetTest extends TestCase
         $response->assertSessionHasInput('email', 'user@example.com');
 
         Exceptions::assertReported(fn (TransportException $e): bool => $e === $exception);
+    }
+
+    public function test_reset_link_requests_are_rate_limited_by_ip(): void
+    {
+        Notification::fake();
+
+        for ($i = 0; $i < RouteServiceProvider::AUTH_EMAILS_PER_MINUTE; $i++) {
+            $this->post('/forgot-password', ['email' => "user{$i}@example.com"])->assertRedirect();
+        }
+
+        $this->post('/forgot-password', ['email' => 'another@example.com'])->assertStatus(429);
     }
 
     public function test_reset_password_screen_can_be_rendered(): void
